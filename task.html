@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:">
+<title>Eren — Task Desk</title>
+<link rel="stylesheet" href="task.css">
+</head>
+<body>
+<div id="taskApp">
+  <header class="td-head">
+    <div class="td-brand">
+      <div class="td-portrait"><canvas id="tdPortrait" width="56" height="64" aria-hidden="true"></canvas></div>
+      <div>
+        <h1>EREN'S TASK DESK</h1>
+        <p id="tagline">Give him a job. He routes it to OpenCode, Claude or Freebuff on this PC.</p>
+      </div>
+    </div>
+    <span class="td-pill" id="statusPill" data-status="idle">Idle</span>
+  </header>
+
+  <section class="td-panel">
+    <div class="td-label">1 · Route through</div>
+    <div class="provider-row" id="providerRow" role="radiogroup" aria-label="Provider"></div>
+    <p class="td-hint" id="providerHint"></p>
+  </section>
+
+  <section class="td-panel">
+    <div class="td-label">2 · Working folder</div>
+    <div class="folder-row">
+      <input id="cwdInput" type="text" spellcheck="false" placeholder="C:\Users\you\Projects" aria-label="Working folder">
+      <button class="td-btn" id="browseBtn" type="button">Browse…</button>
+      <button class="td-btn ghost" id="openFolderBtn" type="button" title="Open this folder in Explorer">Open</button>
+    </div>
+  </section>
+
+  <section class="td-panel">
+    <div class="td-label">3 · The task</div>
+    <textarea id="promptInput" rows="4" spellcheck="false" placeholder="e.g. List every TODO comment in this folder and write them to TODO.md"></textarea>
+    <p class="td-hint" id="titanHint" aria-live="polite"></p>
+    <div class="task-row">
+      <label class="check" title="OpenCode: --auto · Claude: --permission-mode bypassPermissions">
+        <input type="checkbox" id="autoApprove">
+        <span>Auto-approve tool actions <em>(lets the agent edit files and run commands without asking)</em></span>
+      </label>
+      <span class="kbd-hint">Ctrl + Enter to run</span>
+    </div>
+    <div class="action-row">
+      <button class="td-btn primary" id="runBtn" type="button">Run task</button>
+      <button class="td-btn danger" id="stopBtn" type="button" disabled>Stop</button>
+      <span class="route-note" id="routeNote"></span>
+    </div>
+  </section>
+
+  <section class="td-panel log-panel">
+    <div class="log-head">
+      <div class="td-label">Live log <span id="logMeta" class="log-meta"></span></div>
+      <div class="log-actions">
+        <button class="td-btn tiny" id="copyLogBtn" type="button">Copy log</button>
+        <button class="td-btn tiny ghost" id="clearLogBtn" type="button">Clear view</button>
+      </div>
+    </div>
+    <pre id="logView" tabindex="0" aria-live="polite"></pre>
+  </section>
+
+  <section class="td-panel history-panel">
+    <div class="log-head">
+      <div class="td-label">History</div>
+      <button class="td-btn tiny ghost" id="clearHistoryBtn" type="button">Clear history</button>
+    </div>
+    <div id="historyList" class="history-list"><p class="empty">No tasks yet. Eren is waiting.</p></div>
+  </section>
+</div>
+<script src="config.js"></script>
+<script src="art.js"></script>
+<script src="titans.js"></script>
+<script src="effects.js"></script>
+<script src="task-window.js"></script>
+</body>
+</html>

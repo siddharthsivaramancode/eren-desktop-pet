@@ -1,0 +1,14 @@
+{
+  "name": "eren-scout-pet-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fan-made pixel-art desktop pet template inspired by Eren Yeager. Original code-drawn sprites, Electron wrapper, browser preview.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "preview": "electron . --preview"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1"
+  }
+}

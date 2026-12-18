@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eren Scout — pixel desktop pet template</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+
+    <!-- ============================================================ HERO -->
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="kicker"><i></i> FAN-MADE PIXEL PET TEMPLATE</div>
+        <h1>EREN<br><span>SCOUT</span></h1>
+        <p class="lede">A slim pixelated Eren Yeager desktop pet with the end-of-S3 / S4 flashback look: short dark parted hair, grey-green eyes, an olive Survey Corps jacket over a white shirt and a deep green cloak bunched at the neck — no ODM gear. He patrols the bottom of your screen, climbs the walls, zips along the top edge, goes off screen for a while on a double-click, vanishes on a triple-click until you quadruple-click, and runs your chores through <b>OpenCode</b>, <b>Claude</b> or <b>Freebuff</b>. Hit <b>Titan spark</b> and he transforms at random into the <b>Attack</b>, <b>Founding</b> or <b>Warhammer</b> Titan — and a Task Desk job nudges him toward the matching form.</p>
+        <p class="lede small">Everything on this page is a working template: original pixels drawn from code, one small Electron wrapper, and no art files to track down.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#stage">Try the pet</a>
+          <a class="btn" href="#run">Put it on your desktop</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Animated pixel portrait of the Eren Scout pet">
+        <div class="card-bar"><span>UNIT EN-104</span><span class="live">● LIVE</span></div>
+        <div class="portrait"><canvas id="heroPet" width="288" height="328"></canvas></div>
+        <div class="card-foot"><span>STATUS: DETERMINED</span><span>72 × 82 PX</span></div>
+      </div>
+    </header>
+
+    <!-- ============================================================ LIVE PREVIEW -->
+    <section class="panel" id="stage">
+      <div class="panel-head">
+        <h2><b>01</b> LIVE PREVIEW</h2>
+        <p>Click to pet &middot; drag to carry &middot; <b>double-click for the off-screen menu</b> &middot; <b>triple-click to hide</b> &middot; <b>quadruple-click anywhere (4 fast clicks in a row) to bring him back</b> &middot; right-click for the full menu</p>
+      </div>
+
+      <div class="stage" id="stageBox">
+        <svg class="stage-art" viewBox="0 0 640 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" shape-rendering="crispEdges">
+          <!-- stars -->
+          <g fill="#f8e9cd" opacity=".85">
+            <rect x="34" y="22" width="3" height="3"/><rect x="88" y="48" width="2" height="2"/><rect x="146" y="18" width="2" height="2"/>
+            <rect x="188" y="62" width="3" height="3"/><rect x="252" y="30" width="2" height="2"/><rect x="308" y="14" width="2" height="2"/>
+            <rect x="350" y="54" width="3" height="3"/><rect x="420" y="22" width="2" height="2"/><rect x="468" y="70" width="2" height="2"/>
+            <rect x="596" y="18" width="3" height="3"/><rect x="616" y="58" width="2" height="2"/><rect x="132" y="84" width="2" height="2"/>
+          </g>
+          <!-- pixel moon -->
+          <g fill="#f8e9cd" opacity=".92">
+            <rect x="514" y="34" width="30" height="30"/><rect x="508" y="40" width="42" height="18"/><rect x="520" y="28" width="18" height="42"/>
+            <rect x="526" y="66" width="14" height="4" fill="#e7b58f" opacity=".6"/>
+          </g>
+          <!-- blocky clouds -->
+          <g fill="#f0b08d" opacity=".55">
+            <rect x="52" y="108" width="96" height="10"/><rect x="72" y="98" width="58" height="10"/><rect x="88" y="90" width="26" height="8"/>
+            <rect x="432" y="98" width="120" height="10"/><rect x="456" y="88" width="74" height="10"/><rect x="476" y="80" width="36" height="8"/>
+            <rect x="252" y="76" width="60" height="8"/><rect x="266" y="68" width="32" height="8"/>
+          </g>
+          <!-- distant hills -->
+          <path d="M0 150 L46 132 L92 148 L142 122 L198 150 L250 136 L300 152 L300 260 L0 260 Z" fill="#2c2540"/>
+          <path d="M340 152 L396 128 L452 150 L506 130 L560 148 L612 126 L640 142 L640 260 L340 260 Z" fill="#2c2540"/>
+          <!-- giant wall -->
+          <g>
+            <rect x="0" y="160" width="640" height="100" fill="#171320"/>
+            <!-- crenellations -->
+            <g fill="#443856">
+              <rect x="0" y="150" width="26" height="10"/><rect x="44" y="150" width="26" height="10"/><rect x="88" y="150" width="26" height="10"/>
+              <rect x="132" y="150" width="26" height="10"/><rect x="176" y="150" width="26" height="10"/><rect x="220" y="150" width="26" height="10"/>
+              <rect x="394" y="150" width="26" height="10"/><rect x="438" y="150" width="26" height="10"/><rect x="482" y="150" width="26" height="10"/>
+              <rect x="526" y="150" width="26" height="10"/><rect x="570" y="150" width="26" height="10"/><rect x="614" y="150" width="26" height="10"/>
+            </g>
+            <!-- towers -->
+            <g>
+              <rect x="284" y="126" width="72" height="134" fill="#4b3e5f"/>
+              <rect x="276" y="126" width="12" height="10" fill="#4b3e5f"/><rect x="300" y="126" width="12" height="10" fill="#4b3e5f"/><rect x="324" y="126" width="12" height="10" fill="#4b3e5f"/><rect x="348" y="126" width="12" height="10" fill="#4b3e5f"/>
+              <rect x="284" y="126" width="72" height="5" fill="#6d5a80"/>
+              <rect x="294" y="146" width="8" height="12" fill="#f2c16b"/><rect x="338" y="146" width="8" height="12" fill="#f2c16b"/>
+              <rect x="316" y="168" width="10" height="14" fill="#2a2238"/>
+              <rect x="312" y="196" width="18" height="64" fill="#2a2238"/><rect x="316" y="190" width="10" height="6" fill="#2a2238"/>
+              <rect x="276" y="160" width="88" height="4" fill="#322943"/>
+            </g>
+            <!-- wall face + highlights -->
+            <rect x="0" y="160" width="640" height="5" fill="#5b4c70"/>
+            <rect x="0" y="165" width="640" height="3" fill="#332a45"/>
+            <g fill="#261f35" opacity=".8">
+              <rect x="26" y="176" width="2" height="10"/><rect x="70" y="176" width="2" height="10"/><rect x="114" y="176" width="2" height="10"/>
+              <rect x="158" y="176" width="2" height="10"/><rect x="202" y="176" width="2" height="10"/><rect x="246" y="176" width="2" height="10"/>
+              <rect x="398" y="176" width="2" height="10"/><rect x="442" y="176" width="2" height="10"/><rect x="486" y="176" width="2" height="10"/>
+              <rect x="530" y="176" width="2" height="10"/><rect x="574" y="176" width="2" height="10"/><rect x="618" y="176" width="2" height="10"/>
+              <rect x="48" y="196" width="2" height="10"/><rect x="136" y="196" width="2" height="10"/><rect x="224" y="196" width="2" height="10"/>
+              <rect x="420" y="196" width="2" height="10"/><rect x="508" y="196" width="2" height="10"/><rect x="596" y="196" width="2" height="10"/>
+            </g>
+            <rect x="0" y="214" width="640" height="3" fill="#332a45"/>
+            <rect x="0" y="240" width="640" height="20" fill="#120f1b"/>
+          </g>
+        </svg>
+
+        <div class="scene-badge">WALL // DUSK PATROL</div>
+        <canvas id="previewPet" aria-label="Eren Scout desktop pet preview"></canvas>
+        <div class="taskbar" aria-hidden="true">
+          <span class="start">▣</span>
+          <span class="tab active">eren-pet</span>
+          <span class="tab">notes.txt</span>
+          <span class="clock">17:04</span>
+        </div>
+        <div class="stage-hidden" id="stageHidden" hidden>
+          <div class="stage-hidden-card" role="status">
+            <b>EREN IS HIDING</b>
+            <span id="hiddenNote">Quadruple-click anywhere on this page — 4 fast clicks in a row — to bring him back.</span>
+            <small>On the desktop he stays gone until you quadruple-click anywhere on your screen (4 fast clicks in a row) — or until a snooze timer runs out.</small>
+            <button class="ctl" data-cmd="restore" type="button">Bring him back</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" id="controls">
+        <button class="ctl" data-cmd="walk">Walk</button>
+        <button class="ctl" data-cmd="climb">Climb</button>
+        <button class="ctl" data-cmd="pet">Pet</button>
+        <button class="ctl" data-cmd="nap">Nap</button>
+        <button class="ctl hot" data-cmd="rage">Titan spark</button>
+        <button class="ctl" data-cmd="hide" title="Or triple-click him in the stage">Hide</button>
+        <button class="ctl" data-cmd="reset">Recentre</button>
+        <span class="readout">STATE <b id="modeLabel">idle</b></span>
+      </div>
+    </section>
+
+    <!-- ============================================================ FILES + MAKE IT YOURS -->
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head"><h2><b>02</b> WHAT'S IN THE BOX</h2></div>
+        <ul class="file-list">
+          <li><code>config.js</code><span>Sizes, speed, mood chances, animation timing.</span></li>
+          <li><code>art.js</code><span>Palette and pixel-drawing functions for human Eren (head, hair, jacket, cloak, boots, arms). No ODM gear.</span></li>
+          <li><code>titans.js</code><span>The Attack, Founding and Warhammer Titan drawings: long wild hair, exposed ribcage, crystal hammer.</span></li>
+          <li><code>effects.js</code><span>Pose list, shadows, Zzz, sparkles, Titan steam, sprite-sheet export.</span></li>
+          <li><code>renderer.js</code><span>Animation player, preview stage, drag/click handling, single / double / triple click gestures, desktop bridge.</span></li>
+          <li><span class="file-pair"><code>index.html</code> + <code>styles.css</code></span><span>The showcase page and its styles.</span></li>
+          <li><code>pet.html</code><span>The tiny transparent desktop-pet page: just the pet canvas, no showcase markup, so the live pet stays light.</span></li>
+          <li><span class="file-pair"><code>main.js</code> + <code>preload.js</code></span><span>Electron window: always on top, clicks pass through empty corners, hide / snooze timers, settings.</span></li>
+          <li><span class="file-pair"><code>click-watch.ps1</code></span><span>Hidden helper that watches for the quadruple-click while Eren is hiding.</span></li>
+          <li><code>tasks.js</code><span>Task router: detects OpenCode / Claude / Freebuff and streams or hands off the work.</span></li>
+          <li><span class="file-pair"><code>task.html</code> + <code>task.css</code><br><code>task-window.js</code> + <code>task-preload.js</code></span><span>The Task Desk window: pick a provider and folder, type a task, watch the live log, reopen history.</span></li>
+          <li><code>start-pet.vbs</code><span>Optional: launch the pet silently with Windows.</span></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2><b>03</b> MAKE IT YOURS</h2></div>
+        <ol class="steps">
+          <li><b>Recolour first.</b> Open <code>art.js</code> and edit the <code>P</code> palette at the top: jacket, cloak, hair, eyes, boots.</li>
+          <li><b>Redraw a part.</b> Each body part is one small function. For example, <code>drawHead()</code> owns the hair curtain, brows, eyes and mouth.</li>
+          <li><b>Add a pose.</b> Copy a line in the <code>FRAMES</code> table in <code>effects.js</code> (for example <code>attack0</code>) and change <code>bob</code>, <code>armExt</code>, <code>eyes</code> or <code>legK</code>.</li>
+          <li><b>Add a move.</b> Reference the new frame from <code>ANIMATIONS</code> in <code>config.js</code>, then use it for a mode in <code>renderer.js</code>.</li>
+          <li><b>Re-route tasks.</b> The provider list, auto order and command lines live at the top of <code>tasks.js</code>. Add another agent CLI there and it appears in the Task Desk automatically.</li>
+          <li><b>Go original.</b> If you want to publish or sell your pet, swap the jacket/cloak/Titan forms for your own character design and rename it. Keep the engine, change the hero.</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- ============================================================ SPRITE SHEET -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2><b>04</b> SPRITE SHEET</h2>
+        <div class="panel-actions">
+          <button class="ctl" id="savePng">Save sheet PNG</button>
+          <button class="ctl" id="saveJson">Save frame data</button>
+        </div>
+      </div>
+      <p class="panel-note">Every frame below is generated from code at load time — 72 × 82 art pixels each. Edit a pose and reload to see it here.</p>
+      <div class="frame-grid" id="frameGrid"></div>
+    </section>
+
+    <!-- ============================================================ PALETTE -->
+    <section class="panel">
+      <div class="panel-head"><h2><b>05</b> PALETTE</h2><p>Change these hex values in <code>art.js</code> to re-skin the whole pet.</p></div>
+      <div class="swatch-grid" id="swatchGrid"></div>
+    </section>
+
+    <!-- ============================================================ RUN IT -->
+    <section class="panel" id="run">
+      <div class="panel-head"><h2><b>06</b> PUT IT ON YOUR DESKTOP</h2></div>
+      <div class="run-grid">
+        <div>
+          <ol class="steps">
+            <li>Install <b>Node.js LTS</b> from nodejs.org if you do not have it.</li>
+            <li>Open a terminal in this folder (<code>eren-pet-template</code>).</li>
+            <li>Install Electron once, then start the pet:</li>
+          </ol>
+          <pre class="terminal"><span class="prompt">...\eren-pet-template&gt;</span> npm install
+<span class="prompt">...\eren-pet-template&gt;</span> npm start</pre>
+          <p class="panel-note">The preview page works by simply opening <code>index.html</code> in a browser. The desktop version needs the two commands above. If PowerShell blocks npm scripts, use <code>npm.cmd</code> instead.</p>
+        </div>
+        <div>
+          <h3>ON THE DESKTOP</h3>
+          <ul class="tick-list">
+            <li>See-through, frameless window that stays <b>always on top</b> (and pops back above new windows), while empty corners let clicks fall through to your apps and he never steals keyboard focus.</li>
+            <li>Walks the taskbar edge, climbs walls, zips across the top, drops down and stands up again.</li>
+            <li><b>One click</b> pets him, <b>drag</b> to carry and drop, <b>double-click</b> for the <b>“Put Eren off screen for a while”</b> menu: 15 minutes, 30 minutes, 1 hour, 3 hours, or until you quadruple-click — plus Give Eren a task, pet actions and Quit. <b>Right-click</b> opens the full menu too.</li>
+            <li><b>Triple-click him</b> and he vanishes. He stays hidden until you <b>quadruple-click anywhere on your screen</b> — four fast clicks in a row, each no more than about a quarter-second after the last and all four within about a second. Slower clicks or a pause reset the streak, so casual clicking will not wake him.</li>
+            <li>While hidden, a tiny desktop watcher listens for that fast four-click pattern anywhere on screen, then he hops right back.</li>
+            <li><b>Stay put (don't wander)</b> in the right-click menu keeps him calmly idle in one spot instead of patrolling. It is remembered between launches.</li>
+            <li><b>Start with Windows</b> is on by default (toggle it in either menu) so Eren is still there after a reboot. Use <b>Quit</b> in the menu when you really want him gone.</li>
+          </ul>
+          <h3>TASK DESK — OPENCODE, FREEBUFF OR CLAUDE</h3>
+          <ul class="tick-list">
+            <li>Right-click Eren → <b>Give Eren a task…</b> to open his Task Desk window.</li>
+            <li>Pick a route (or <b>Auto</b>: OpenCode → Claude → Freebuff, first one installed), choose a working folder, type the task and press <b>Run task</b> (Ctrl+Enter). The hint under the task box shows which Titan he'll spark as: fixing/testing calls the <b>Attack Titan</b>, planning/research calls the <b>Founding Titan</b>, and building/writing calls the <b>Warhammer Titan</b>.</li>
+            <li><b>OpenCode</b> runs headless with <code>opencode run</code> and <b>Claude</b> runs headless with <code>claude -p</code>; both read the task from stdin and their output streams into the live log. <b>Stop</b> kills the whole process tree.</li>
+            <li><b>Freebuff</b> is interactive-only (no headless flag), so Eren copies your task to the clipboard and opens Freebuff in a new terminal in your chosen folder — paste with Ctrl+V and press Enter.</li>
+            <li><b>Auto-approve tool actions</b> passes <code>--auto</code> to OpenCode and <code>--permission-mode bypassPermissions</code> to Claude so the agent can actually edit files and run commands while you are away. Untick it if you want the agent to ask first.</li>
+            <li>The agents must be installed and logged in on the same PC (they already are if <code>opencode</code>, <code>claude</code> or <code>freebuff</code> work in a terminal). Each route shows a green or red dot in the Task Desk.</li>
+          </ul>
+          <h3>START WITH WINDOWS (OPTIONAL)</h3>
+          <p class="panel-note">Press <code>Win + R</code>, run <code>shell:startup</code>, and drop a shortcut to <code>start-pet.vbs</code> into the folder that opens. Delete the shortcut to stop auto-starting.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><b>Fan-made template.</b> Eren Yeager and <i>Attack on Titan</i> are the creation of Hajime Isayama and belong to their rights holders. This project is unofficial, ships no official artwork, logos, music or code from the series, and every pixel is drawn from scratch above. Keep it for personal fun — or swap in your own original character before sharing or selling a pet built from it.</p>
+    </footer>
+  </div>
+</div>
+
+<!-- Desktop-pet-only canvas (hidden on the showcase page). -->
+<canvas id="petSolo" width="216" height="246" aria-hidden="true"></canvas>
+
+<!-- Right-click menu for the in-page preview. -->
+<div id="previewMenu" class="ctx-menu" role="menu" hidden>
+  <div class="ctx-title">Put him off screen for a while</div>
+  <button data-cmd="hide15">15 minutes</button>
+  <button data-cmd="hide30">30 minutes</button>
+  <button data-cmd="hide60">1 hour</button>
+  <button data-cmd="hide180">3 hours</button>
+  <button data-cmd="hide">Until I quadruple-click</button>
+  <hr>
+  <button data-cmd="pet">Pet</button>
+  <button data-cmd="walk">Take a walk</button>
+  <button data-cmd="climb">Climb the wall</button>
+  <button data-cmd="nap">Take a nap</button>
+  <button data-cmd="rage">Titan spark</button>
+  <hr>
+  <button data-cmd="reset">Recentre</button>
+</div>
+
+<script src="config.js"></script>
+<script src="art.js"></script>
+<script src="titans.js"></script>
+<script src="effects.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
