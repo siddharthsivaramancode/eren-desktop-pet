@@ -489,9 +489,11 @@
 
   function drawMouth(g, style, X, Y) {
     if (style === 'smile') {
+      // gentle closed-mouth smile: soft upturned corners, no toothy grin
       g.set(X(-3), Y(-59), P.mouth); g.set(X(3), Y(-59), P.mouth);
-      g.set(X(-2), Y(-58), P.mouth); g.set(X(-1), Y(-58), P.teeth); g.set(X(0), Y(-58), P.teeth); g.set(X(1), Y(-58), P.teeth); g.set(X(2), Y(-58), P.mouth);
-      g.set(X(-1), Y(-57), P.mouth); g.set(X(0), Y(-57), P.mouthDk); g.set(X(1), Y(-57), P.mouth);
+      g.set(X(-2), Y(-58), P.mouth); g.set(X(-1), Y(-58), P.mouth); g.set(X(0), Y(-58), P.mouth);
+      g.set(X(1), Y(-58), P.mouth); g.set(X(2), Y(-58), P.mouth);
+      g.set(X(0), Y(-57), P.skinSh);
       return;
     }
     if (style === 'pout') {

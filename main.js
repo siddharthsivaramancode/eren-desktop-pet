@@ -408,6 +408,33 @@ function closeActiveMenu() {
   try { menu.closePopup(win || undefined); } catch (_) { /* already closed */ }
 }
 
+
+// ---- Your day: read from the task world sync (~\Website business\HUD task world\sync.json)
+const TASK_WORLD = path.join(os.homedir(), 'Website business', 'HUD task world');
+function readDay() {
+  try { return JSON.parse(require('fs').readFileSync(require('path').join(TASK_WORLD, 'sync.json'), 'utf8')); } catch { return null; }
+}
+function refreshDay() {   // re-run the sync in the background; the next menu shows the fresh day
+  try { require('child_process').execFile('node', ['sync.mjs'], { cwd: TASK_WORLD, windowsHide: true }, () => {}); } catch {}
+}
+function openTaskWorld() {
+  const url = 'http://localhost:5310/viewer.html';
+  require('http').get(url, (res) => { res.resume(); shell.openExternal(url); }).on('error', () => {
+    try {
+      require('child_process').spawn('python', ['-m', 'http.server', '5310', '--bind', '127.0.0.1', '--directory', TASK_WORLD], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+    } catch {}
+    setTimeout(() => shell.openExternal(url), 1200);
+  });
+}
+function dayMenu() {
+  const sync = readDay();
+  if (!sync) return { label: 'Your day', submenu: [{ label: 'No sync yet', enabled: false }, { label: 'Sync now', click: refreshDay }] };
+  const d = sync.day, items = [{ label: d.line, enabled: false }, { type: 'separator' }];
+  if (d.reports.length) { items.push({ label: 'Read', enabled: false }); for (const r of d.reports) items.push({ label: '   ' + r.name, click: () => shell.openPath(r.path) }); }
+  if (d.needs.length) { items.push({ label: 'Needs you', enabled: false }); for (const n of d.needs) items.push({ label: `   ${n.name}: ${n.why}`, click: () => shell.openPath(n.path) }); }
+  items.push({ type: 'separator' }, { label: 'Open the task world', click: openTaskWorld }, { label: 'Sync now', click: refreshDay });
+  return { label: 'Your day', submenu: items };
+}
 function popupMenu(reason) {
   if (!win || win.isDestroyed() || hidden) return;
   closeActiveMenu();
@@ -446,6 +473,7 @@ function popupMenu(reason) {
       ...hideChoices,
       untilQuad,
       { type: 'separator' },
+      dayMenu(),
       taskItem,
       { type: 'separator' },
       ...petActions,
@@ -457,6 +485,8 @@ function popupMenu(reason) {
     ];
   } else {
     template = [
+      dayMenu(),
+      { type: 'separator' },
       ...petActions,
       { type: 'separator' },
       taskItem,
@@ -579,6 +609,16 @@ if (!gotLock) {
       onReact: (kind, info) => react(kind, info)
     });
     registerTaskIpc();
+
+    // Once a day, Eren tells you your day (from the task world sync)
+    refreshDay();
+    setTimeout(() => {
+      const today = new Date().toDateString(), sync = readDay();
+      if (!sync || settings.dayShown === today || !Notification.isSupported()) return;
+      updateSettings({ dayShown: today });
+      const n = new Notification({ title: 'Your day', body: sync.day.line + (sync.day.reports.length ? `. Read: ${sync.day.reports.map((r) => r.name).join(', ')}` : '') });
+      n.on('click', openTaskWorld); n.show(); react && react('happy');
+    }, 6000);
 
     const a = screen.getPrimaryDisplay().workArea;
     x = a.x + (a.width - W) / 2;
